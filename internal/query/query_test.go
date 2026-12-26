@@ -79,11 +79,19 @@ func TestDefaultQueryTypes(t *testing.T) {
 		dns.TypeHINFO, dns.TypeHTTPS, dns.TypeKX, dns.TypeLOC,
 		dns.TypeMX, dns.TypeNAPTR, dns.TypeNS, dns.TypeNSEC,
 		dns.TypeNSEC3, dns.TypeNSEC3PARAM, dns.TypeOPENPGPKEY, dns.TypePTR,
-		dns.TypeRP, dns.TypeRRSIG, dns.TypeSMIMEA, dns.TypeSOA,
+		dns.TypeRP, dns.TypeSMIMEA, dns.TypeSOA,
 		dns.TypeSPF, dns.TypeSRV, dns.TypeSSHFP, dns.TypeSVCB,
 		dns.TypeTLSA, dns.TypeTXT, dns.TypeURI, dns.TypeZONEMD,
 	}
 	assert.Equal(t, want, DefaultQueryTypes)
+}
+
+// TestDefaultQueryTypes_excludesRRSIG guards that the default sweep does not
+// issue a standalone RRSIG query: resolvers commonly leave it unanswered,
+// and its timeout used to fail the whole command. Signatures still arrive
+// with their RRsets through the DO bit.
+func TestDefaultQueryTypes_excludesRRSIG(t *testing.T) {
+	assert.NotContains(t, DefaultQueryTypes, dns.TypeRRSIG)
 }
 
 // TestDefaultQueryTypes_sortedByName guards the alphabetical ordering that

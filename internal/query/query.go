@@ -14,6 +14,9 @@ import (
 
 // DefaultQueryTypes are the record types queried when no specific query type
 // is requested, ordered alphabetically so the rendered output is consistent.
+// RRSIG is left out: signatures are returned alongside the RRsets they cover
+// when the DO bit is set, and a standalone RRSIG query times out on resolvers
+// that do not answer it, which would fail the whole sweep.
 var DefaultQueryTypes = []uint16{
 	dns.TypeA,
 	dns.TypeAAAA,
@@ -40,7 +43,6 @@ var DefaultQueryTypes = []uint16{
 	dns.TypeOPENPGPKEY,
 	dns.TypePTR,
 	dns.TypeRP,
-	dns.TypeRRSIG,
 	dns.TypeSMIMEA,
 	dns.TypeSOA,
 	dns.TypeSPF,
